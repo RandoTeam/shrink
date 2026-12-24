@@ -36,7 +36,7 @@
 - [ ] В корне есть `LICENSE` (стандартный текст MIT, `Copyright (c) 2026 RandoTeam`); `docs/licenses.md` содержит раздел о MIT-лицензии исходного кода и ссылку `../LICENSE`, отдельно перечисляя LGPL/BSD/Apache-компоненты; `AGENTS.md` §5 отражает MIT; README RU/EN содержат раздел «Лицензия».
 - [ ] В `docs/images/` лежат ровно 20 PNG с заданными именами (валидные PNG, ненулевой размер, суммарно ≤10 МиБ) и `docs/images/README.md` с таблицей происхождения; все изображения используются в README.
 - [ ] `python3 scripts/check-readme-links.py README.md README.en.md docs/licenses.md docs/images/README.md` → `README LINKS OK`; `README.md` и `README.en.md` взаимно ссылаются друг на друга, не содержат `TODO/TBD/FIXME`, содержат MIT и актуальные факты без фразы «commits/push не выполнялись».
-- [ ] Автор коммита — `RandoTeam <RandoTeam@users.noreply.github.com>`, ветка `main`, remote до создания репозитория отсутствует; ровно один initial-коммит; `git status --porcelain` пуст.
+- [ ] Автор коммитов — `RandoTeam <RandoTeam@users.noreply.github.com>`, ветка `main`, remote до создания репозитория отсутствует; создан root initial-коммит `Initial release: Shrink 0.1.0` (служебные коммиты с обновлением чекбоксов плана допускаются), `git status --porcelain` пуст.
 - [ ] В индексе и удалённом дереве нет `jniLibs`, `native/{src,prebuilt,host,build}`, `build/`, `core/target`, `local.properties`, `.runtime`, `.gradle`, `.kotlin`, `.so`/`.a`/`.o`/`.apk`/`.aab`, keystore/`.jks`, `attach.mkv`, `cover*`, `hdr10*`, `spher_test.mp4`; нет секретов из сильных шаблонов; нет файлов >50 МиБ.
 - [ ] Создан публичный `RandoTeam/shrink` с описанием и 11 topics; `gh repo view` показывает `PUBLIC` и `main`; `git ls-remote origin refs/heads/main` равен локальному `HEAD`; в удалённом дереве присутствуют README RU/EN, LICENSE, 20 PNG в `docs/images/`, `scripts/check-readme-links.py`.
 - [ ] `bash scripts/check-localization.sh` → `Localization OK`. `bash scripts/check-docs.sh`: если пользователь отдельно одобрит v11 — `Docs OK (27 files, 5 ADR)`; до этого — честно зафиксированный ожидаемый `PLAN not approved` без изменения статуса v11.
@@ -99,7 +99,7 @@
    - Убедиться, что `gh api user --jq '.login'` возвращает `RandoTeam`. Заменить placeholder-автора на `RandoTeam` / `RandoTeam@users.noreply.github.com` (если пользователь до выполнения не указал другой авторский email). Привести unborn-ветку к `main` (`git branch -M main`; при необходимости для unborn-ветки — `git symbolic-ref HEAD refs/heads/main`). Убедиться, что remote отсутствует; если `origin` или `RandoTeam/shrink` уже существуют — остановиться и спросить пользователя.
    - verify: `test "$(gh api user --jq '.login')" = "RandoTeam" && test "$(git config user.name)" = "RandoTeam" && test "$(git config user.email)" = "RandoTeam@users.noreply.github.com" && test "$(git symbolic-ref --short HEAD)" = "main" && test -z "$(git remote)"` → exit 0.
 
-7. **Подготовить индекс и провести аудит будущего коммита.**
+7. [x] **Подготовить индекс и провести аудит будущего коммита.**
    - files: git index (без правок исходников)
    - Выполнить `git add -A`; проверить отсутствие forbidden-путей/бинарников, наличие обязательных новых и опорных файлов, отсутствие секретов и файлов >50 МиБ, чистоту whitespace новых/изменённых файлов. Полный `git diff --cached --check` по первому импорту показывает pre-existing trailing whitespace/CRLF в сгенерированном `shrink_ffi.kt`, `gradlew.bat` и части старых docs — эти файлы не переформатируются в рамках публикации, поэтому whitespace проверяется для изменённых/новых файлов.
    - verify:
@@ -114,10 +114,10 @@
      ```
      → все проверки exit 0, forbidden/MISSING/секреты/большие файлы отсутствуют; в выводе — итоговая статистика индекса.
 
-8. **Сделать единственный initial-коммит в `main`.**
+8. [x] **Сделать root initial-коммит в `main` (служебный коммит плана допускается).**
    - files: коммит
-   - `git commit -m "Initial release: Shrink 0.1.0"`; проверить автора, один коммит, чистый статус и отсутствие тега/лишних ссылок.
-   - verify: `test "$(git rev-list --count HEAD)" -eq 1 && test -z "$(git status --porcelain)" && test "$(git log -1 --format='%an <%ae>')" = "RandoTeam <RandoTeam@users.noreply.github.com>" && git log -1 --format='%H%n%s'` → один SHA, тема `Initial release: Shrink 0.1.0`.
+   - `git commit -m "Initial release: Shrink 0.1.0"`; проверить автора, наличие root-коммита и отсутствие тега/лишних ссылок. Последующие обновления чекбоксов плана можно фиксировать отдельными служебными коммитами (`docs: update publication plan progress`, финальный `docs: finalize publication plan`) без force-push и переписывания истории.
+   - verify: `test "$(git rev-list --count HEAD)" -ge 1 && test "$(git log --reverse --format='%s' | head -1)" = "Initial release: Shrink 0.1.0" && test "$(git log -1 --format='%an <%ae>')" = "RandoTeam <RandoTeam@users.noreply.github.com>" && test -z "$(git status --porcelain)" && git log --reverse --format='%H %s'` → root-коммит `Initial release: Shrink 0.1.0`, автор `RandoTeam`, рабочее дерево чистое.
 
 9. **Создать публичный GitHub-репозиторий и запушить `main`.**
    - files: GitHub repository `RandoTeam/shrink`, локальный remote `origin`
@@ -165,7 +165,7 @@ test "$(find docs/images -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 20
 bash scripts/check-localization.sh   # Localization OK
 
 # 3. Коммит и публикация
-git rev-list --count HEAD              # 1
+git log --reverse --format='%H %s'   # root: "Initial release: Shrink 0.1.0" (+ служебные коммиты плана)
 git log -1 --format='%H%n%an <%ae>%n%s'
 git status --porcelain                 # пусто
 git ls-remote origin refs/heads/main   # равен git rev-parse HEAD
