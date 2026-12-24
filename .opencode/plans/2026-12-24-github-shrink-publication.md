@@ -32,15 +32,15 @@
 
 ## Done when
 
-- [ ] `.gitignore` дополнен `.kotlin/`, `app/src/main/jniLibs/` и pre-existing медиа в корне; `git check-ignore` подтверждает исключения, а `git ls-files --others --exclude-standard` не показывает запрещённые пути.
-- [ ] В корне есть `LICENSE` (стандартный текст MIT, `Copyright (c) 2026 RandoTeam`); `docs/licenses.md` содержит раздел о MIT-лицензии исходного кода и ссылку `../LICENSE`, отдельно перечисляя LGPL/BSD/Apache-компоненты; `AGENTS.md` §5 отражает MIT; README RU/EN содержат раздел «Лицензия».
-- [ ] В `docs/images/` лежат ровно 20 PNG с заданными именами (валидные PNG, ненулевой размер, суммарно ≤10 МиБ) и `docs/images/README.md` с таблицей происхождения; все изображения используются в README.
-- [ ] `python3 scripts/check-readme-links.py README.md README.en.md docs/licenses.md docs/images/README.md` → `README LINKS OK`; `README.md` и `README.en.md` взаимно ссылаются друг на друга, не содержат `TODO/TBD/FIXME`, содержат MIT и актуальные факты без фразы «commits/push не выполнялись».
-- [ ] Автор коммитов — `RandoTeam <RandoTeam@users.noreply.github.com>`, ветка `main`, remote до создания репозитория отсутствует; создан root initial-коммит `Initial release: Shrink 0.1.0` (служебные коммиты с обновлением чекбоксов плана допускаются), `git status --porcelain` пуст.
-- [ ] В индексе и удалённом дереве нет `jniLibs`, `native/{src,prebuilt,host,build}`, `build/`, `core/target`, `local.properties`, `.runtime`, `.gradle`, `.kotlin`, `.so`/`.a`/`.o`/`.apk`/`.aab`, keystore/`.jks`, `attach.mkv`, `cover*`, `hdr10*`, `spher_test.mp4`; нет секретов из сильных шаблонов; нет файлов >50 МиБ.
-- [ ] Создан публичный `RandoTeam/shrink` с описанием и 11 topics; `gh repo view` показывает `PUBLIC` и `main`; `git ls-remote origin refs/heads/main` равен локальному `HEAD`; в удалённом дереве присутствуют README RU/EN, LICENSE, 20 PNG в `docs/images/`, `scripts/check-readme-links.py`.
-- [ ] `bash scripts/check-localization.sh` → `Localization OK`. `bash scripts/check-docs.sh`: если пользователь отдельно одобрит v11 — `Docs OK (27 files, 5 ADR)`; до этого — честно зафиксированный ожидаемый `PLAN not approved` без изменения статуса v11.
-- [ ] Финальный отчёт: URL репозитория, SHA коммита, число файлов, размер репозитория, список 20 изображений, что исключено, результат проверок секретов/ссылок/локальных и удалённых проверок.
+- [x] `.gitignore` дополнен `.kotlin/`, `app/src/main/jniLibs/` и pre-existing медиа в корне; `git check-ignore` подтверждает исключения, а `git ls-files --others --exclude-standard` не показывает запрещённые пути.
+- [x] В корне есть `LICENSE` (стандартный текст MIT, `Copyright (c) 2026 RandoTeam`); `docs/licenses.md` содержит раздел о MIT-лицензии исходного кода и ссылку `../LICENSE`, отдельно перечисляя LGPL/BSD/Apache-компоненты; `AGENTS.md` §5 отражает MIT; README RU/EN содержат раздел «Лицензия».
+- [x] В `docs/images/` лежат ровно 20 PNG с заданными именами (валидные PNG, ненулевой размер, суммарно ≤10 МиБ) и `docs/images/README.md` с таблицей происхождения; все изображения используются в README.
+- [x] `python3 scripts/check-readme-links.py README.md README.en.md docs/licenses.md docs/images/README.md` → `README LINKS OK`; `README.md` и `README.en.md` взаимно ссылаются друг на друга, не содержат `TODO/TBD/FIXME`, содержат MIT и актуальные факты без фразы «commits/push не выполнялись».
+- [x] Автор коммитов — `RandoTeam <RandoTeam@users.noreply.github.com>`, ветка `main`, remote до создания репозитория отсутствует; создан root initial-коммит `Initial release: Shrink 0.1.0` (служебные коммиты с обновлением чекбоксов плана допускаются), `git status --porcelain` пуст.
+- [x] В индексе и удалённом дереве нет `jniLibs`, `native/{src,prebuilt,host,build}`, `build/`, `core/target`, `local.properties`, `.runtime`, `.gradle`, `.kotlin`, `.so`/`.a`/`.o`/`.apk`/`.aab`, keystore/`.jks`, `attach.mkv`, `cover*`, `hdr10*`, `spher_test.mp4`; нет секретов из сильных шаблонов; нет файлов >50 МиБ.
+- [x] Создан публичный `RandoTeam/shrink` с описанием и 11 topics; `gh repo view` показывает `PUBLIC` и `main`; `git ls-remote origin refs/heads/main` равен локальному `HEAD`; в удалённом дереве присутствуют README RU/EN, LICENSE, 20 PNG в `docs/images/`, `scripts/check-readme-links.py`.
+- [x] `bash scripts/check-localization.sh` → `Localization OK`. `bash scripts/check-docs.sh`: если пользователь отдельно одобрит v11 — `Docs OK (27 files, 5 ADR)`; до этого — честно зафиксированный ожидаемый `PLAN not approved` без изменения статуса v11.
+- [x] Финальный отчёт: URL репозитория, SHA коммита, число файлов, размер репозитория, список 20 изображений, что исключено, результат проверок секретов/ссылок/локальных и удалённых проверок.
 
 ## Steps
 
@@ -119,7 +119,7 @@
    - `git commit -m "Initial release: Shrink 0.1.0"`; проверить автора, наличие root-коммита и отсутствие тега/лишних ссылок. Последующие обновления чекбоксов плана можно фиксировать отдельными служебными коммитами (`docs: update publication plan progress`, финальный `docs: finalize publication plan`) без force-push и переписывания истории.
    - verify: `test "$(git rev-list --count HEAD)" -ge 1 && test "$(git log --reverse --format='%s' | head -1)" = "Initial release: Shrink 0.1.0" && test "$(git log -1 --format='%an <%ae>')" = "RandoTeam <RandoTeam@users.noreply.github.com>" && test -z "$(git status --porcelain)" && git log --reverse --format='%H %s'` → root-коммит `Initial release: Shrink 0.1.0`, автор `RandoTeam`, рабочее дерево чистое.
 
-9. **Создать публичный GitHub-репозиторий и запушить `main`.**
+9. [x] **Создать публичный GitHub-репозиторий и запушить `main`.**
    - files: GitHub repository `RandoTeam/shrink`, локальный remote `origin`
    - Сначала проверить, что `RandoTeam/shrink` не существует и `origin` отсутствует. Создать с точным описанием и push:
      ```bash
@@ -134,7 +134,7 @@
      Если создание/ push завершилось ошибкой — не делать force-push и не перезаписывать существующий репозиторий; остановиться и сообщить.
    - verify: `test "$(gh repo view RandoTeam/shrink --json visibility --jq .visibility)" = "PUBLIC" && test "$(gh repo view RandoTeam/shrink --json defaultBranchRef --jq .defaultBranchRef.name)" = "main" && test "$(git ls-remote origin refs/heads/main | awk '{print $1}')" = "$(git rev-parse HEAD)" && git remote -v && gh repo view RandoTeam/shrink --json url,description,repositoryTopics` → `PUBLIC`, `main`, SHA совпадает, `origin` указывает на `RandoTeam/shrink`, topics присутствуют.
 
-10. **Финальный аудит опубликованного репозитория и отчёт.**
+10. [x] **Финальный аудит опубликованного репозитория и отчёт.**
     - files: отчёт в ответе; временный список `/tmp/opencode/shrink-remote-tree.txt`
     - Проверить удалённое дерево, наличие README RU/EN, LICENSE, 20 PNG, скрипта проверки; отсутствие запрещённых путей и секретов; статус плана v11 не изменён; собрать метаданные для отчёта.
     - verify:
