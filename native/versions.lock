@@ -1,0 +1,13 @@
+# Закреплённые нативные исходники (URL/коммит, sha256, лицензия).
+# Формат: component|kind|version|url|sha256_or_commit|license|destination
+ffmpeg|tar|n8.1.2|https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n8.1.2.tar.gz|9fd092511605bbebafe095ea6d38d9e40f34d12f7386e1258372df8be0576eb7|LGPL-2.1+ (сборка --disable-gpl)|ffmpeg-8.1.2
+svt-av1|tar|v3.1.2|https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v3.1.2/SVT-AV1-v3.1.2.tar.gz|d0d73bfea42fdcc1222272bf2b0e2319e9df5574721298090c3d28315586ecb1|BSD-3-Clause|SVT-AV1-v3.1.2
+libwebp|tar|v1.6.0|https://github.com/webmproject/libwebp/archive/refs/tags/v1.6.0.tar.gz|93a852c2b3efafee3723efd4636de855b46f9fe1efddd607e1f42f60fc8f2136|BSD-3-Clause|libwebp-1.6.0
+libopus|tar|v1.6.1|https://github.com/xiph/opus/archive/refs/tags/v1.6.1.tar.gz|bf0b97ec7a65890b8db90ef94c4d6c18de12584c3085031953a10986f5917745|BSD-3-Clause|libopus-1.6.1
+libjxl|git|v0.13.0|https://github.com/libjxl/libjxl.git|5a7da83447212fe4900fc29ce97430b881caa67e|BSD-3-Clause|libjxl
+libaom|tar|v3.15.3|https://aomedia.googlesource.com/aom/+archive/refs/tags/v3.15.3.tar.gz|43044fd49f221b6af0506b8d0aef445c69fd81b3e310f383fc5db5dd0f6f1ce4|BSD-2-Clause|aom
+libultrahdr|tar|v2.0.2|https://github.com/google/libultrahdr/archive/refs/tags/v2.0.2.tar.gz|aa8d193bb887c348c419780511dd03b374f4e07af8812b6d3f80c8537cf1ef2c|Apache-2.0|libultrahdr-2.0.2
+libavif|tar|v1.4.2|https://github.com/AOMediaCodec/libavif/archive/refs/tags/v1.4.2.tar.gz|2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d|BSD-2-Clause|libavif-1.4.2
+libheif|tar|v1.23.7|https://github.com/strukturag/libheif/archive/refs/tags/v1.23.7.tar.gz|90e389caad285ca4946461d56d1c115e56bcbb5141d9038050282af91064fbc7|LGPL-3.0|libheif-1.23.7
+libde265|tar|v1.0.16|https://github.com/strukturag/libde265/archive/refs/tags/v1.0.16.tar.gz|ed12c931759c1575848832f70db5071a001ac813db4e4f568ee08aef6e234d4e|LGPL-3.0|libde265-1.0.16
+LibRaw|tar|0.22.3|https://github.com/LibRaw/LibRaw/archive/refs/tags/0.22.3.tar.gz|7edf96c5b70cff88980a02ab0fc8af125cb6a4a377985573c654439d9d02355c|LGPL-2.1/CDDL-1.0|LibRaw-0.22.3

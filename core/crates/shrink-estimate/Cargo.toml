@@ -1,0 +1,20 @@
+[package]
+name = "shrink-estimate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+shrink-core = { path = "../shrink-core" }
+shrink-image = { path = "../shrink-image" }
+shrink-video = { path = "../shrink-video" }
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

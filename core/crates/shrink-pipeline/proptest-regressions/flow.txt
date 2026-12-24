@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 88efcba5d17659be51c23ad882c9e0d2f99276cd96f21524fe2e3b4b07dd7e3b # shrinks to cores = 10, mode = 1, ram = Some(767392427), temp = None, queue = 2, smart = true, paused = false, profile = Generic
+cc 0e1043ab656d1caf33c88543c2597fd7b5fcc7c79ce2fe4c3825078d30e0f213 # shrinks to cores = 1, mode = 0, ram = None, temp = Some(450), queue = 1, smart = false, paused = false, profile = Generic

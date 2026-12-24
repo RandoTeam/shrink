@@ -1,0 +1,19 @@
+[package]
+name = "shrink-video"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+shrink-core = { path = "../shrink-core" }
+shrink-exec = { path = "../shrink-exec" }
+shrink-pipeline = { path = "../shrink-pipeline" }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

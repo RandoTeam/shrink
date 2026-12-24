@@ -1,0 +1,202 @@
+# Конфигурация host-бенчмарка качества Shrink (шаг 17 плана).
+# Таблицы пресетов/кандидатов синхронизированы с core/crates/shrink-core/src/quality.rs.
+
+report_path = "docs/quality-report.md"
+json_path = "build/quality-report/metrics.json"
+sheets_dir = "build/quality-report/sheets"
+threads = 4
+
+[thresholds]
+# Минимальные пороги для фото (lossy-кандидаты) и видео против исходного синтетического корпуса.
+# Значения откалиброваны по фактическим замерам на host-корпусе (см. docs/quality-report.md).
+photo_min_ssim = 0.78
+photo_min_psnr_db = 24.0
+# Lossless-кандидаты (JPEG XL lossless, PNG) должны быть практически идентичны исходнику.
+lossless_min_ssim = 0.999
+lossless_min_psnr_db = 45.0
+video_min_ssim = 0.75
+video_min_psnr_db = 27.0
+# VMAF считается только если в host FFmpeg есть фильтр libvmaf; иначе честно SKIPPED.
+vmaf_min = 70.0
+vmaf_required = false
+
+[[photo_cases]]
+id = "sharp"
+title = "Резкость/детали (фрактал)"
+filter = "mandelbrot=size=640x480:rate=1"
+
+[[photo_cases]]
+id = "noise"
+title = "Шум"
+filter = "mandelbrot=size=640x480:rate=1,noise=alls=12:allf=u"
+
+[[photo_cases]]
+id = "large"
+title = "Крупное фото"
+filter = "mandelbrot=size=1280x960:rate=1"
+
+[[photo_cases]]
+id = "hdr10"
+title = "10-бит HDR (16-bit PNG)"
+filter = "mandelbrot=size=640x480:rate=1,format=rgb48le"
+
+[[video_cases]]
+id = "sharp"
+title = "Резкость/детали"
+filter = "testsrc2=size=320x240:rate=24"
+duration = 1
+
+[[video_cases]]
+id = "grain"
+title = "Плёночное зерно"
+filter = "testsrc2=size=320x240:rate=24,noise=alls=18:allf=t+u"
+duration = 1
+
+[[video_cases]]
+id = "animation"
+title = "Анимация (низкий FPS)"
+filter = "testsrc2=size=320x240:rate=8"
+duration = 1
+
+[[video_cases]]
+id = "dark"
+title = "Тёмная сцена"
+filter = "testsrc2=size=320x240:rate=24,eq=brightness=-0.35:contrast=0.7"
+duration = 1
+
+[[video_cases]]
+id = "hdr10"
+title = "10-бит HDR10"
+filter = "testsrc2=size=320x240:rate=24"
+duration = 1
+hdr10 = true
+
+[[photo_candidates]]
+id = "jxl_modern"
+title = "JPEG XL — современный баланс"
+codec = "jxl"
+quality = 90
+effort = 7
+lossless = false
+ext = "jxl"
+
+[[photo_candidates]]
+id = "jxl_lossless"
+title = "JPEG XL lossless"
+codec = "jxl"
+quality = 100
+effort = 7
+lossless = true
+ext = "jxl"
+
+[[photo_candidates]]
+id = "avif_modern"
+title = "AVIF — максимальная совместимость"
+codec = "avif"
+quality = 82
+effort = 6
+lossless = false
+ext = "avif"
+
+[[photo_candidates]]
+id = "webp_legacy"
+title = "WebP"
+codec = "webp"
+quality = 85
+effort = 4
+lossless = false
+ext = "webp"
+
+[[photo_candidates]]
+id = "jpeg_legacy"
+title = "JPEG"
+codec = "jpeg"
+quality = 88
+effort = 4
+lossless = false
+ext = "jpg"
+
+[[photo_candidates]]
+id = "png_lossless"
+title = "PNG lossless"
+codec = "png"
+quality = 100
+effort = 6
+lossless = true
+ext = "png"
+
+[[photo_candidates]]
+id = "hevc_ref"
+title = "HEVC (host-эталон)"
+codec = "hevc"
+quality = 28
+effort = 0
+lossless = false
+host_reference = true
+ext = "mp4"
+
+[[video_presets]]
+id = "film_archive"
+title = "Плёночный архив"
+encoder = "libsvtav1"
+container = "mp4"
+preset = 5
+crf = 24
+bit_depth = 10
+film_grain = 12
+denoise = 1
+sharpen = 1
+deband = true
+
+[[video_presets]]
+id = "balanced"
+title = "Баланс"
+encoder = "libsvtav1"
+container = "mp4"
+preset = 6
+crf = 28
+bit_depth = 10
+film_grain = 8
+denoise = 1
+sharpen = 1
+deband = false
+
+[[video_presets]]
+id = "max_compression"
+title = "Максимум сжатия"
+encoder = "libsvtav1"
+container = "mkv"
+preset = 7
+crf = 34
+bit_depth = 10
+film_grain = 6
+denoise = 2
+sharpen = 1
+deband = true
+
+[[video_presets]]
+id = "custom"
+title = "Пользовательский"
+encoder = "libsvtav1"
+container = "mp4"
+preset = 6
+crf = 28
+bit_depth = 10
+film_grain = 0
+denoise = 0
+sharpen = 0
+deband = false
+
+[[video_presets]]
+id = "hevc_ref"
+title = "HEVC (host-эталон)"
+encoder = "libx265"
+container = "mp4"
+preset = "ultrafast"
+crf = 28
+bit_depth = 10
+film_grain = 0
+denoise = 0
+sharpen = 0
+deband = false
+host_reference = true

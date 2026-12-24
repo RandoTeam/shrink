@@ -1,0 +1,15 @@
+[package]
+name = "shrink-exec"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+nix = { version = "0.32.0", features = ["signal", "sched", "process"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

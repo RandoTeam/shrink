@@ -1,0 +1,14 @@
+[package]
+name = "shrink-native"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "shrink_native"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[dev-dependencies]
+tempfile.workspace = true

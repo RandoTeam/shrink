@@ -1,0 +1,19 @@
+[package]
+name = "shrink-image"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+shrink-core = { path = "../shrink-core" }
+shrink-exec = { path = "../shrink-exec" }
+shrink-native = { path = "../shrink-native" }
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- JNA AAR подключается вне version catalog намеренно (нативная загрузка libshrink_ffi.so). -->
+    <issue id="UseTomlInstead" severity="ignore" />
+    <!-- Версии зависимостей зафиксированы и проверяются полным verify-all; обновление только с отдельной проверкой. -->
+    <issue id="GradleDependency" severity="ignore" />
+    <!-- Явные SharedPreferences edit().apply() читаются проще; KTX-сахар не обязателен. -->
+    <issue id="UseKtx" severity="ignore" />
+    <!-- Публичные сигнатуры компонентов сохраняют modifier последним (совместимость с существующими вызовами/эталонами). -->
+    <issue id="ModifierParameter" severity="ignore" />
+    <!-- AV1/libsvtav1/SVT-AV1 — технические аббревиатуры, ложные срабатывания словаря Typos. -->
+    <issue id="Typos" severity="ignore" />
+    <!-- Приложение распространяется через GitHub (не Play); battery exemption запрашивается только по нажатию. -->
+    <issue id="BatteryLife" severity="ignore" />
+    <!-- Adaptive icon намеренно в mipmap-anydpi-v26: путь зафиксирован design/icon и check-release.sh. -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+</lint>

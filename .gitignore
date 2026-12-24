@@ -1,0 +1,64 @@
+# Rust
+/core/target/
+target/
+**/*.rs.bk
+native/host/
+native/prebuilt/
+native/src/
+native/.cache/
+*.part
+
+# Gradle / Android
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.cxx/
+captures/
+*.apk
+*.aab
+*.jks
+*.keystore
+app/release/
+
+# Test / verification artifacts
+build/verification-report/
+**/roborazzi/
+**/screenshots/
+*.hprof
+coverage/
+.lcov
+
+# Native/temp
+*.o
+*.a
+*.so.debug
+.DS_Store
+/tmp/
+*.log
+.runtime/
+native/.downloads/
+native/build/
+
+# Local env
+.env
+.env.*
+
+# Kotlin
+.kotlin/
+
+# Prebuilt Android binaries (built by native/scripts and scripts/build-android-core.sh)
+app/src/main/jniLibs/
+
+# Pre-existing root test media (not part of the project)
+/attach.mkv
+/cover*.mp4
+/cover*.mkv
+/cover*.jpg
+/hdr10*
+/spher_test.mp4
+
+# Roborazzi baselines are checked-in sources (G5.9); other screenshot dumps stay ignored.
+!app/src/test/screenshots/
+!app/src/test/screenshots/*.png

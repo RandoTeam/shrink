@@ -1,0 +1,31 @@
+[package]
+name = "shrink-ffi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uniffi = { version = "0.33.0", features = ["cli"] }
+shrink-core = { path = "../shrink-core" }
+shrink-estimate = { path = "../shrink-estimate" }
+shrink-pipeline = { path = "../shrink-pipeline" }
+shrink-image = { path = "../shrink-image" }
+shrink-video = { path = "../shrink-video" }
+shrink-exec = { path = "../shrink-exec" }
+shrink-native = { path = "../shrink-native" }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
